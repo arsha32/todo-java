@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <!-- Bootstrap -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css"
+    />
+
+    <!-- App CSS -->
+    <link rel="icon" href="/icon.ico" />
+    <link rel="stylesheet" href="/style.css" />
+
+    <title>TODO LIST</title>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <div class="head">
+      <h1>TODOs List</h1>
+    </div>
+
+    <div class="container my-3">
+      <h4 class="text-center">Add New Todo</h4>
+
+      <!-- ADD FORM -->
+      <form action="/data" method="post">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            placeholder="Add Keyword"
+            name="titlevalue"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            class="form-control"
+            name="desvalue"
+            id="description"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+
+        <button
+          id="add"
+          class="btn"
+          style="background-color: blueviolet; color: white"
+        >
+          Save
+        </button>
+      </form>
+
+      <!-- ITEMS TABLE -->
+      <div id="items" class="my-4">
+        <h3>Todo Items</h3>
+
+        <table class="table styled-table">
+          <thead>
+            <tr>
+              <th>S.No</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- EMPTY STATE -->
+            <tr th:if="${todos.size() == 0}">
+              <td colspan="4" class="text-center">No todos added</td>
+            </tr>
+
+            <!-- DATA -->
+            <tr th:each="todo, stat : ${todos}">
+              <td th:text="${stat.index + 1}"></td>
+              <td th:text="${todo.title}"></td>
+              <td th:text="${todo.description}"></td>
+
+              <td style="display: flex; gap: 6px">
+                <!-- EDIT -->
+                <a
+                  th:href="@{/edit/{id}(id=${todo.id})}"
+                  class="btn btn-sm"
+                  style="background-color: #ffc107; color: black"
+                >
+                  Edit
+                </a>
+
+                <!-- DELETE -->
+                <form action="/delete" method="post">
+                  <input type="hidden" name="id" th:value="${todo.id}" />
+                  <button class="btn-delete">Delete</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="foot">
+      <h3>&copy;<a href="#">Harsha</a></h3>
+    </footer>
+  </body>
+</html>
